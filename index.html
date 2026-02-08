@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VedVault | Science + Ancient Wisdom | Lifetime Wellness System</title>
+    <style>
+        :root {
+            --primary: #4F46E5;
+            --secondary: #10B981;
+            --accent: #F59E0B;
+            --dark: #1F2937;
+            --light: #F9FAFB;
+            --text: #374151;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #F8FAFC 0%, #F0F9FF 100%);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Premium Header */
+        .header {
+            text-align: center;
+            padding: 80px 20px 60px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary) 0%, #6366F1 100%);
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 0% 100%);
+            z-index: -1;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 40px;
+            letter-spacing: 1px;
+        }
+        
+        .logo span {
+            color: var(--accent);
+        }
+        
+        .header h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        .tagline {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        .badge {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--dark);
+            padding: 10px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            margin: 20px 0;
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+        }
+        
+        /* Elegant Cards */
+        .value-props {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin: 80px 0;
+        }
+        
+        .prop-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+            text-align: center;
+        }
+        
+        .prop-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .prop-icon {
+            font-size: 2.5rem;
+            margin-bottom: 25px;
+        }
+        
+        .prop-card h3 {
+            color: var(--dark);
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+        
+        /* Problem Solution */
+        .comparison-section {
+            background: white;
+            border-radius: 24px;
+            padding: 60px;
+            margin: 80px 0;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        }
+        
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 40px;
+        }
+        
+        .problem-box {
+            padding: 30px;
+            background: linear-gradient(135deg, #FEF2F2 0%, #FEE2E2 100%);
+            border-radius: 16px;
+            border-left: 4px solid #EF4444;
+        }
+        
+        .solution-box {
+            padding: 30px;
+            background: linear-gradient(135deg, #F0F9FF 0%, #E0F2FE 100%);
+            border-radius: 16px;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        /* Product Showcase */
+        .showcase {
+            text-align: center;
+            margin: 80px 0;
+        }
+        
+        .showcase h2 {
+            font-size: 2.8rem;
+            color: var(--dark);
+            margin-bottom: 20px;
+        }
+        
+        .showcase-subtitle {
+            font-size: 1.2rem;
+            color: var(--text);
+            max-width: 700px;
+            margin: 0 auto 60px;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+        
+        .feature {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid #E5E7EB;
+        }
+        
+        /* Pricing */
+        .pricing-section {
+            background: linear-gradient(135deg, #1F2937 0%, #111827 100%);
+            border-radius: 32px;
+            padding: 80px 40px;
+            margin: 80px 0;
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .pricing-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(79, 70, 229, 0.2) 0%, transparent 70%);
+        }
+        
+        .price-tag {
+            font-size: 5.5rem;
+            font-weight: 800;
+            color: white;
+            margin: 30px 0;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+        }
+        
+        .currency {
+            font-size: 2.5rem;
+            margin-top: 10px;
+            margin-right: 5px;
+        }
+        
+        .old-price {
+            text-decoration: line-through;
+            color: #9CA3AF;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+        
+        .savings-badge {
+            background: var(--secondary);
+            color: white;
+            padding: 12px 32px;
+            border-radius: 50px;
+            display: inline-block;
+            font-weight: 600;
+            margin: 20px 0;
+            font-size: 1.1rem;
+        }
+        
+        /* CTA Buttons */
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary) 0%, #6366F1 100%);
+            color: white;
+            padding: 22px 56px;
+            border-radius: 12px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            text-decoration: none;
+            margin: 30px 0;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 15px 35px rgba(79, 70, 229, 0.3);
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px rgba(79, 70, 229, 0.4);
+        }
+        
+        .cta-secondary {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+            margin-left: 20px;
+        }
+        
+        /* Guarantee */
+        .guarantee {
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            margin: 60px 0;
+            text-align: center;
+            border: 2px solid var(--secondary);
+        }
+        
+        /* Weekly Preview */
+        .week-preview {
+            background: white;
+            border-radius: 24px;
+            padding: 50px;
+            margin: 60px 0;
+        }
+        
+        .day-card {
+            background: var(--light);
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid #E5E7EB;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 60px 20px;
+            color: #6B7280;
+            border-top: 1px solid #E5E7EB;
+            margin-top: 80px;
+        }
+        
+        .contact-info {
+            margin-top: 30px;
+            font-size: 0.95rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 { font-size: 2.5rem; }
+            .comparison-grid { grid-template-columns: 1fr; }
+            .price-tag { font-size: 4rem; }
+            .cta-button { display: block; margin: 20px 0; }
+            .cta-secondary { margin-left: 0; }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Premium Header -->
+        <div class="header">
+            <div class="logo">SOFT LIFE INTEGRATION<span>'s</span> VEDVAULT</div>
+            <div class="badge">LIFETIME ACCESS • ONE PAYMENT</div>
+            <h1>Where Neuroscience Meets<br>Ancient Indian Wisdom</h1>
+            <p class="tagline">A complete wellness system that transforms your mind, body, and spirit—proven by science, simplified for modern life</p>
+        </div>
+
+        <!-- Value Propositions -->
+        <div class="value-props">
+            <div class="prop-card">
+                <div class="prop-icon">🔬</div>
+                <h3>Evidence-Based Practices</h3>
+                <p>Every technique validated by modern neuroscience and centuries of Ayurvedic wisdom</p>
+            </div>
+            
+            <div class="prop-card">
+                <div class="prop-icon">📊</div>
+                <h3>Measurable Progress</h3>
+                <p>Weekly self-assessments that visually track your transformation across key wellness metrics</p>
+            </div>
+            
+            <div class="prop-card">
+                <div class="prop-icon">🎯</div>
+                <h3>Self-Driven Mastery</h3>
+                <p>100% autonomous system—your commitment, your pace, your extraordinary results</p>
+            </div>
+        </div>
+
+        <!-- Problem vs Solution -->
+        <div class="comparison-section">
+            <h2 style="text-align: center; font-size: 2.5rem; color: var(--dark); margin-bottom: 20px;">The Wellness Dilemma: Solved</h2>
+            <p style="text-align: center; color: var(--text); max-width: 700px; margin: 0 auto 40px;">Why settle for temporary fixes when you can own a permanent solution?</p>
+            
+            <div class="comparison-grid">
+                <div class="problem-box">
+                    <h3 style="color: #DC2626; margin-bottom: 20px;">❌ The Conventional Approach</h3>
+                    <ul style="list-style: none; line-height: 2.2;">
+                        <li>• Monthly subscription traps</li>
+                        <li>• Western-centric, culturally mismatched</li>
+                        <li>• Overwhelming scientific jargon</li>
+                        <li>• Zero progress visibility</li>
+                        <li>• Coach dependency</li>
+                        <li>• One-size-fits-all solutions</li>
+                        <li>• Temporary motivation spikes</li>
+                    </ul>
+                </div>
+                
+                <div class="solution-box">
+                    <h3 style="color: var(--secondary); margin-bottom: 20px;">✅ The VedVault Revolution</h3>
+                    <ul style="list-style: none; line-height: 2.2;">
+                        <li>• Single investment, lifetime access</li>
+                        <li>• Designed for Indian lifestyle</li>
+                        <li>• Science explained simply</li>
+                        <li>• Automated progress tracking</li>
+                        <li>• Complete self-sufficiency</li>
+                        <li>• Personalized progression</li>
+                        <li>• Sustainable transformation</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product Showcase -->
+        <div class="showcase">
+            <h2>Complete Wellness Ecosystem</h2>
+            <p class="showcase-subtitle">Everything you need for lifelong transformation in one elegant system</p>
+            
+            <div class="features-grid">
+                <div class="feature">
+                    <h3>52 Weekly Modules</h3>
+                    <p>A full year of progressively evolving practices</p>
+                </div>
+                
+                <div class="feature">
+                    <h3>Smart Progress Tracker</h3>
+                    <p>Visual dashboards showing tangible improvement</p>
+                </div>
+                
+                <div class="feature">
+                    <h3>Family-Friendly Design</h3>
+                    <p>Simple enough for ages 10+, profound for all</p>
+                </div>
+                
+                <div class="feature">
+                    <h3>Offline Access</h3>
+                    <p>Download once, use anywhere—no internet required</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pricing -->
+        <div class="pricing-section">
+            <div class="badge" style="background: var(--accent); color: var(--dark);">LIMITED FAMILY OFFER</div>
+            <h2 style="font-size: 2.5rem; margin: 20px 0;">Lifetime Wellness Investment</h2>
+            <p style="font-size: 1.2rem; opacity: 0.9; max-width: 600px; margin: 0 auto;">Compare to average yearly wellness expenses of ₹19,164</p>
+            
+            <div class="old-price">₹9,999</div>
+            <div class="price-tag">
+                <span class="currency">₹</span>999
+            </div>
+            
+            <div class="savings-badge">SAVE ₹18,165 IN YEAR ONE</div>
+            
+            <p style="font-size: 1.1rem; max-width: 600px; margin: 20px auto; opacity: 0.9;">
+                One payment provides 10+ years of access—that's approximately ₹8 per month for lifelong wellness
+            </p>
+            
+            <div style="margin: 40px 0;">
+                <button class="cta-button" onclick="buyNow()">SECURE MY ACCESS — ₹999</button>
+                <button class="cta-button cta-secondary" onclick="scrollToDetails()">LEARN MORE</button>
+            </div>
+            
+            <p style="font-size: 1rem; opacity: 0.8;">First 50 purchases include family sharing for 3 members</p>
+        </div>
+
+        <!-- Weekly System Preview -->
+        <div class="week-preview" id="details">
+            <h2 style="text-align: center; font-size: 2.2rem; color: var(--dark); margin-bottom: 40px;">Your Weekly Transformation Rhythm</h2>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; margin: 40px 0;">
+                <div class="day-card">
+                    <h4>Monday</h4>
+                    <p>Energy Activation</p>
+                </div>
+                <div class="day-card">
+                    <h4>Tuesday</h4>
+                    <p>Focus Enhancement</p>
+                </div>
+                <div class="day-card">
+                    <h4>Wednesday</h4>
+                    <p>Physical Vitality</p>
+                </div>
+                <div class="day-card">
+                    <h4>Thursday</h4>
+                    <p>Mindful Awareness</p>
+                </div>
+                <div class="day-card">
+                    <h4>Friday</h4>
+                    <p>Progress Assessment</p>
+                </div>
+                <div class="day-card">
+                    <h4>Saturday</h4>
+                    <p>Integration & Review</p>
+                </div>
+                <div class="day-card" style="background: var(--primary); color: white;">
+                    <h4>Sunday</h4>
+                    <p>Planning & Renewal</p>
+                </div>
+            </div>
+            
+            <div style="background: var(--light); padding: 30px; border-radius: 16px; margin-top: 40px;">
+                <h3 style="color: var(--primary); margin-bottom: 20px;">The Science Behind Every Practice</h3>
+                <p>Each module combines:</p>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 20px;">
+                    <div>
+                        <h4 style="color: var(--dark); margin-bottom: 10px;">🧬 Modern Neuroscience</h4>
+                        <p>Brain imaging studies, neurotransmitter effects, measurable physiological changes</p>
+                    </div>
+                    <div>
+                        <h4 style="color: var(--dark); margin-bottom: 10px;">📜 Ancient Ayurveda</h4>
+                        <p>Dosha balancing, seasonal wisdom, time-tested techniques from yoga sutras</p>
+                    </div>
+                    <div>
+                        <h4 style="color: var(--dark); margin-bottom: 10px;">📊 Measurable Outcomes</h4>
+                        <p>Quantifiable improvements in energy, focus, stress reduction, and overall wellbeing</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Guarantee -->
+        <div class="guarantee">
+            <h2 style="color: var(--dark); font-size: 2.2rem; margin-bottom: 20px;">Complete Confidence Guarantee</h2>
+            <p style="font-size: 1.3rem; margin-bottom: 30px; max-width: 700px; margin-left: auto; margin-right: auto;">
+                We invite you to experience VedVault for 30 days. If you don't witness measurable improvement in your energy, focus, or overall wellbeing, we'll refund every rupee.
+            </p>
+            <div style="font-size: 2rem; font-weight: 700; color: var(--secondary); margin: 30px 0;">30-Day Full Refund</div>
+            <p>No conditions. No questions. Complete peace of mind.</p>
+        </div>
+
+        <!-- Final CTA -->
+        <div style="text-align: center; padding: 60px 20px;">
+            <h2 style="font-size: 2.8rem; color: var(--dark); margin-bottom: 20px; line-height: 1.3;">
+                The Investment That Appreciates<br>With Every Practice
+            </h2>
+            <p style="font-size: 1.2rem; max-width: 700px; margin: 0 auto 40px; line-height: 1.8;">
+                Unlike subscriptions that drain resources monthly, VedVault compounds in value. Each week builds upon the last, creating exponential growth in your wellbeing.
+            </p>
+            
+            <button class="cta-button" onclick="buyNow()" style="padding: 24px 64px; font-size: 1.4rem;">
+                BEGIN TRANSFORMATION — ₹999
+            </button>
+            
+            <p style="margin-top: 30px; color: #6B7280; font-size: 0.95rem;">
+                Instant digital delivery • No recurring charges • Lifetime updates included
+            </p>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <div class="logo" style="color: var(--dark); margin-bottom: 20px;">SOFT LIFE INTEGRATION<span>'s</span> VEDVAULT</div>
+            <p>© 2024 VedVault. All transformation reserved.</p>
+            <div class="contact-info">
+                <p>For inquiries: thesoftlifeintegrationstudio@gmail.com</p>
+                <p style="margin-top: 5px;">WhatsApp: 8146141533 (Text communication preferred)</p>
+            </div>
+            <p style="margin-top: 30px; font-size: 0.9rem; color: #9CA3AF;">
+                Terms of Service • Privacy Policy • Refund Policy
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Premium purchase flow
+        function buyNow() {
+            // Replace with your actual Razorpay integration
+            const options = {
+                "key": "YOUR_RAZORPAY_KEY",
+                "amount": 99900, // Amount in paise
+                "currency": "INR",
+                "name": "Soft Life Integration's VedVault",
+                "description": "Lifetime Wellness System Access",
+                "image": "https://your-logo-url.com/logo.png",
+                "handler": function(response) {
+                    // On successful payment
+                    window.location.href = "/thank-you?payment_id=" + response.razorpay_payment_id;
+                },
+                "prefill": {
+                    "name": "",
+                    "email": "",
+                    "contact": ""
+                },
+                "notes": {
+                    "address": "Digital Product - No Shipping Required"
+                },
+                "theme": {
+                    "color": "#4F46E5"
+                }
+            };
+            
+            const rzp = new Razorpay(options);
+            rzp.open();
+            
+            // For demo purposes without Razorpay:
+            // window.location.href = "https://your-razorpay-payment-link.com";
+        }
+        
+        function scrollToDetails() {
+            document.getElementById('details').scrollIntoView({ 
+                behavior: 'smooth' 
+            });
+        }
+        
+        // Add Razorpay script dynamically
+        const script = document.createElement('script');
+        script.src = 'https://checkout.razorpay.com/v1/checkout.js';
+        document.head.appendChild(script);
+        
+        // Add subtle animations
+        document.addEventListener('DOMContentLoaded', function() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            // Observe all cards for fade-in effect
+            document.querySelectorAll('.prop-card, .feature, .day-card').forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(card);
+            });
+        });
+    </script>
+</body>
+</html>
